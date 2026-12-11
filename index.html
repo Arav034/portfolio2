@@ -176,7 +176,7 @@
       <div class="tags"><span>Instagram Reels</span><span>Business promos</span><span>Bridal &amp; makeup</span><span>Text animation</span></div>
     </div>
     <div class="portrait reveal">
-      <div class="frame"><img src="assets/ranjani.jpg" alt="Portrait of Ranjani, reels video editor"></div>
+      <div class="frame"><img src="ranjani.jpg" alt="Portrait of Ranjani, reels video editor"></div>
       <div class="timeline" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="badge">
         <div class="rec"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
@@ -202,7 +202,7 @@
     <div class="reels">
       <article class="reel reveal">
         <div class="phone">
-          <video src="assets/reel1.mp4" poster="assets/poster1.jpg" playsinline loop preload="metadata"></video>
+          <video src="reel1.mp4#t=6.5" playsinline loop preload="metadata"></video>
           <button class="play" aria-label="Play bakery promo reel"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
         </div>
         <div>
@@ -214,7 +214,7 @@
       </article>
       <article class="reel reveal">
         <div class="phone">
-          <video src="assets/reel2.mp4" poster="assets/poster2.jpg" playsinline loop preload="metadata"></video>
+          <video src="reel2.mp4#t=6" playsinline loop preload="metadata"></video>
           <button class="play" aria-label="Play bridal makeup reel"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
         </div>
         <div>
@@ -300,7 +300,8 @@
     const v = p.querySelector('video');
     p.querySelector('.play').addEventListener('click', () => {
       phones.forEach(o => { if (o !== p) { o.querySelector('video').pause(); o.classList.remove('playing'); } });
-      v.play(); p.classList.add('playing');
+      if (!v.dataset.started) { v.currentTime = 0; v.dataset.started = 1; }
+      v.play(); p.classList.add("playing");
     });
     v.addEventListener('click', () => { v.pause(); p.classList.remove('playing'); });
   });
